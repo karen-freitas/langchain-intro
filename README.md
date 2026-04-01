@@ -1,17 +1,17 @@
 # Langchain Intro
 
-Aplicacao de exemplo com **Fastify** + **LangGraph** para processar uma mensagem via rota HTTP e aplicar uma transformacao com base na intencao detectada.
+Aplicação de exemplo com **Fastify** + **LangGraph** para processar uma mensagem via rota HTTP e aplicar uma transformação com base na intenção detectada.
 
 ## O que este projeto faz
 
-A API expoe o endpoint `POST /chat` e recebe um texto em `question`.
+A API expõe o endpoint `POST /chat` e recebe um texto em `question`.
 
 O fluxo do grafo:
 
-1. Identifica a intencao da mensagem.
-2. Se encontrar `upper`, converte para MAIUSCULAS.
-3. Se encontrar `lower`, converte para minusculas.
-4. Caso contrario, retorna uma mensagem de fallback.
+1. Identifica a intenção da mensagem.
+2. Se encontrar `upper`, converte para MAIÚSCULAS.
+3. Se encontrar `lower`, converte para minúsculas.
+4. Caso contrário, retorna uma mensagem de fallback.
 5. Retorna o resultado final como resposta da API.
 
 ## Tecnologias
@@ -52,15 +52,15 @@ Request JSON:
 }
 ```
 
-Regras de validacao:
+Regras de validação:
 
-- `question` obrigatorio
+- `question` obrigatório
 - `question` deve ser string
-- tamanho minimo: 5 caracteres
+- tamanho mínimo: 5 caracteres
 
 ### Exemplos com cURL
 
-Transformar para MAIUSCULAS:
+Transformar para MAIÚSCULAS:
 
 ```bash
 curl -X POST http://localhost:3000/chat \
@@ -68,7 +68,7 @@ curl -X POST http://localhost:3000/chat \
   -d '{"question":"make this message upper please"}'
 ```
 
-Transformar para minusculas:
+Transformar para minúsculas:
 
 ```bash
 curl -X POST http://localhost:3000/chat \
@@ -104,8 +104,8 @@ Modo watch para testes:
 npm run test:dev
 ```
 
-Os testes cobrem os 3 cenarios principais:
+Os testes cobrem os 3 cenários principais:
 
-- rota com intencao `upper`
-- rota com intencao `lower`
+- rota com intenção `upper`
+- rota com intenção `lower`
 - rota com fallback para comando desconhecido
